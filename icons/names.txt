@@ -1,0 +1,21 @@
+files system-file-manager org.kde.dolphin folder inode-directory folder-documents folder-download folder-downloads folder-pictures folder-images folder-music folder-videos folder-video user-home folder-home folder-open user-desktop folder-desktop network-workgroup
+web internet-web-browser web-browser
+mail internet-mail mail-client mail-message message-rfc822
+photos multimedia-photo-viewer image-x-generic image-jpeg image-png image-gif image-webp image-svg+xml image-tiff image-bmp
+player multimedia-video-player video-x-generic video-mp4 video-x-matroska video-webm video-quicktime video-x-msvideo
+music multimedia-audio-player audio-x-generic audio-mpeg audio-mp4 audio-flac audio-x-wav audio-x-vorbis+ogg audio-ogg
+notes accessories-text-editor text-plain text-x-generic text-markdown
+calculator accessories-calculator
+pdf application-pdf
+performance utilities-system-monitor
+store plasmadiscover system-software-install system-software-update
+terminal utilities-terminal
+settings preferences-system systemsettings
+calendar office-calendar text-calendar
+screenshot applets-screenshooter spectacle
+archive ark application-zip application-x-7z-compressed application-x-tar application-x-compressed-tar application-x-xz-compressed-tar application-x-bzip-compressed-tar application-vnd.rar application-x-rar application-x-archive package-x-generic
+doc x-office-document application-vnd.oasis.opendocument.text application-msword application-vnd.openxmlformats-officedocument.wordprocessingml.document application-rtf
+table x-office-spreadsheet application-vnd.oasis.opendocument.spreadsheet application-vnd.ms-excel application-vnd.openxmlformats-officedocument.spreadsheetml.sheet text-csv
+slideshow x-office-presentation application-vnd.oasis.opendocument.presentation application-vnd.ms-powerpoint application-vnd.openxmlformats-officedocument.presentationml.presentation
+painting kolourpaint applications-graphics
+file unknown application-octet-stream

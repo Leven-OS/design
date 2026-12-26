@@ -1,0 +1,74 @@
+// SPDX-FileCopyrightText: 2026 Leven OS contributors
+// SPDX-License-Identifier: GPL-3.0-or-later
+import QtQuick
+import Design
+
+// Context menu; item: text, action, optional hotkey (label only), separated, isChecked, is_off
+Item {
+    id: menu
+    property var entries: []
+    property string subject
+    property int breadth: 228
+    anchors.fill: parent
+    visible: false
+    property Item before: null
+    function reveal(element, x, y, id) {
+        subject = id
+        const p = element.mapToItem(menu, x, y)
+        card.x = Math.max(8, Math.min(p.x, width - card.width - 8))
+        card.y = Math.max(8, Math.min(p.y, height - card.height - 8))
+        if (!visible) before = menu.Window.activeFocusItem
+        visible = true
+        forceActiveFocus()
+    }
+    function closeUp() {
+        const p = before
+        before = null
+        visible = false
+        if (p && p.visible) p.forceActiveFocus()
+    }
+    // Next item; the window focus chain is circular, skip what is outside the menu
+    function offset(ahead) {
+        const inMenu = p => { for (; p; p = p.parent) if (p === menu) return true; return false }
+        let p = menu.Window.activeFocusItem || menu
+        for (let i = 0; i < 400; ++i) {
+            p = p.nextItemInFocusChain(ahead)
+            if (!p) return
+            if (p !== menu && p.enabled && inMenu(p)) { p.forceActiveFocus(Qt.TabFocusReason); return }
+        }
+    }
+    Keys.onPressed: e => {
+        if (e.key === Qt.Key_Escape) closeUp()
+        else if (e.key === Qt.Key_Down || e.key === Qt.Key_Tab) offset(true)
+        else if (e.key === Qt.Key_Up || e.key === Qt.Key_Backtab) offset(false)
+        e.accepted = true
+    }
+    MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onPressed: menu.closeUp(); onWheel: menu.closeUp() }
+    Rectangle {
+        id: card
+        width: menu.breadth; height: column.height + 12
+        radius: Tokens.radiusM
+        color: Tokens.raised; border { width: 1; color: Tokens.margin }
+        Column {
+            id: column
+            x: 6; y: 6; width: parent.width - 12
+            Repeater {
+                model: menu.entries
+                delegate: Column {
+                    id: entry
+                    required property var modelData
+                    Item { visible: entry.modelData.separated === true; width: column.width; height: 9; Rectangle { y: 4; width: parent.width; height: 1; color: Tokens.line } }
+                    PushButton {
+                    width: column.width; height: Tokens.sizeControl; corner: Tokens.radiusS
+                    enabled: !entry.modelData.is_off; opacity: enabled ? 1 : 0.45
+                    hintLabel: entry.modelData.text
+                    onTapped: { menu.closeUp(); entry.modelData.action() }
+                    TextLabel { x: 12; anchors.verticalCenter: parent.verticalCenter; text: entry.modelData.text }
+                    TextLabel { anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter } styleName: "male"; text: entry.modelData.hotkey || "" }
+                    Character { visible: entry.modelData.isChecked === true; anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter } name: "checkmark"; extent: 16; tint: Tokens.accent }
+                    }
+                }
+            }
+        }
+    }
+}
