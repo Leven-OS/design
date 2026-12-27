@@ -71,13 +71,13 @@ Item {
                         main: den.isToday; quiet: true; chosen: !den.isToday && cast.same(den.dayDate, cast.chosenOne)
                         hintLabel: den.dayDate.toLocaleDateString(cast.localTime, "d. MMMM")
                         onTapped: { cast.chosenOne = den.dayDate; if (!den.isThisMonth) { cast.year = den.dayDate.getFullYear(); cast.month = den.dayDate.getMonth() } cast.picked() }
-                        TextLabel { anchors.centerIn: parent; text: den.dayDate.getDate(); styleName: den.isToday ? "emphasis" : "text"; color: den.isToday ? Tokens.onFill : Tokens.text; opacity: den.isThisMonth ? 1 : 0.4; font.features: ({ "tnum": 1 }) }
+                        TextLabel { anchors.centerIn: parent; text: den.dayDate.getDate(); styleName: den.isToday ? "emphasis" : "text"; color: den.isToday ? Tokens.fillText : Tokens.text; opacity: den.isThisMonth ? 1 : 0.4; font.features: ({ "tnum": 1 }) }
                         // Colored dot is a holiday, neutral an event
                         Row {
                             visible: den.isThisMonth; spacing: 3
                             anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 2 }
-                            Rectangle { visible: cast.holiday(den.dayDate) !== ""; width: 4; height: 4; radius: 2; color: den.isToday ? Tokens.onFill : Tokens.accent }
-                            Rectangle { visible: !!cast.days && !!cast.days[cast.key(den.dayDate)]; width: 4; height: 4; radius: 2; color: den.isToday ? Tokens.onFill : Tokens.text2 }
+                            Rectangle { visible: cast.holiday(den.dayDate) !== ""; width: 4; height: 4; radius: 2; color: den.isToday ? Tokens.fillText : Tokens.accent }
+                            Rectangle { visible: !!cast.days && !!cast.days[cast.key(den.dayDate)]; width: 4; height: 4; radius: 2; color: den.isToday ? Tokens.fillText : Tokens.text2 }
                         }
                     }
                 }

@@ -29,7 +29,7 @@ Item {
         Rectangle {
             width: parent.height - 6; height: width; radius: Math.min(Tokens.radiusM, width / 2)
             y: 3; x: element.is_on ? parent.width - width - 3 : 3
-            color: element.is_on ? Tokens.onFill : Tokens.text
+            color: element.is_on ? Tokens.fillText : Tokens.text
             Behavior on x { NumberAnimation { duration: Tokens.durationSmall; easing.type: Easing.OutCubic } }
         }
     }

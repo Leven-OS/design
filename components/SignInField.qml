@@ -84,14 +84,14 @@ Item {
         main: true; hintLabel: p.hintLabel; enabled: !p.success
         onTapped: if (p.isFilled && !p.verifying) p.confirmed(p.text)
         readonly property int character: Math.round(height * 0.54)
-        Character { anchors.centerIn: parent; name: "further"; extent: button.character; tint: Tokens.onFill; opacity: p.verifying || p.success ? 0 : 1; x: p.verifying ? 8 : 0; Behavior on opacity { NumberAnimation { duration: Tokens.durationSmall } } }
+        Character { anchors.centerIn: parent; name: "further"; extent: button.character; tint: Tokens.fillText; opacity: p.verifying || p.success ? 0 : 1; x: p.verifying ? 8 : 0; Behavior on opacity { NumberAnimation { duration: Tokens.durationSmall } } }
         // The arc is delayed so quick checks do not flash it
         Shape {
             id: arc
             anchors.centerIn: parent; width: button.character; height: width; preferredRendererType: Shape.CurveRenderer
             opacity: p.verifying ? 1 : 0
             Behavior on opacity { SequentialAnimation { PauseAnimation { duration: p.verifying ? 120 : 0 } NumberAnimation { duration: Tokens.durationSmall } } }
-            ShapePath { strokeColor: Tokens.onFill; strokeWidth: 2; fillColor: "transparent"; capStyle: ShapePath.RoundCap; PathAngleArc { centerX: arc.width / 2; centerY: centerX; radiusX: centerX - 2; radiusY: radiusX; startAngle: 0; sweepAngle: 270 } }
+            ShapePath { strokeColor: Tokens.fillText; strokeWidth: 2; fillColor: "transparent"; capStyle: ShapePath.RoundCap; PathAngleArc { centerX: arc.width / 2; centerY: centerX; radiusX: centerX - 2; radiusY: radiusX; startAngle: 0; sweepAngle: 270 } }
             RotationAnimation on rotation { running: arc.opacity > 0; from: 0; to: 360; duration: Tokens.reduceMotion ? 2400 : 900; loops: Animation.Infinite }
         }
         Shape {
@@ -99,7 +99,7 @@ Item {
             anchors.centerIn: parent; width: 24; height: 24; scale: button.character / 20; preferredRendererType: Shape.CurveRenderer
             visible: p.success
             ShapePath {
-                strokeColor: Tokens.onFill; strokeWidth: 2; fillColor: "transparent"; capStyle: ShapePath.RoundCap; joinStyle: ShapePath.RoundJoin
+                strokeColor: Tokens.fillText; strokeWidth: 2; fillColor: "transparent"; capStyle: ShapePath.RoundCap; joinStyle: ShapePath.RoundJoin
                 trim.end: p.success ? 1 : 0
                 Behavior on trim.end { NumberAnimation { duration: Tokens.reduceMotion ? 0 : 260; easing.type: Easing.OutCubic } }
                 PathSvg { path: "M5 12.500l4.500 4.500L19 7.500" }

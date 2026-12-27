@@ -13,7 +13,7 @@ Item {
     Rectangle {
         visible: photo.status !== Image.Ready
         anchors.fill: parent; radius: Tokens.radiusM; color: Tokens.accent
-        TextLabel { anchors.centerIn: parent; text: avatar.name.charAt(0).toUpperCase(); styleName: "headline"; color: Tokens.dark ? Tokens.shadow : Tokens.onFill; font.pixelSize: avatar.extent > 60 ? Tokens.fontLarge : avatar.extent > 40 ? Tokens.fontHeading : Tokens.fontText }
+        TextLabel { anchors.centerIn: parent; text: avatar.name.charAt(0).toUpperCase(); styleName: "headline"; color: Tokens.dark ? Tokens.shadow : Tokens.fillText; font.pixelSize: avatar.extent > 60 ? Tokens.fontLarge : avatar.extent > 40 ? Tokens.fontHeading : Tokens.fontText }
     }
     Cutout {
         visible: photo.status === Image.Ready; anchors.fill: parent

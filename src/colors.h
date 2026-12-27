@@ -5,7 +5,7 @@
 #include <algorithm>
 // Same colors as Tokens.qml for parts without QML: window frames and colors of other apps
 namespace Colors {
-struct Pack { QRgb topSurface, bottomSurface, sidebarSurface, panel, overlay, margin, is_active, card, button, activeField, bar, lowered, chosenCount, backdrop, sidebar, raised, lockscreen, text, text2, line, edge, outline, hover, keystroke, greenHover, greenButton, fieldMargin, fill, is_on, onFill, accent, wheelTurn, onWheel, closeAction, error, warning, success, shadow, underWallpaper, island; };
+struct Pack { QRgb topSurface, bottomSurface, sidebarSurface, panel, overlay, margin, is_active, card, button, activeField, bar, lowered, chosenCount, backdrop, sidebar, raised, lockscreen, text, text2, line, edge, outline, hover, keystroke, greenHover, greenButton, fieldMargin, fill, is_on, fillText, accent, wheelTurn, wheelText, closeAction, error, warning, success, shadow, underWallpaper, island; };
 inline constexpr int WallpaperStep = 20;
 inline const Pack &basic(QStringView tint, bool dark)
 {
