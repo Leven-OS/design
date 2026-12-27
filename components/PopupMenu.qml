@@ -3,7 +3,7 @@
 import QtQuick
 import Design
 
-// Context menu; item: text, action, optional hotkey (label only), separated, isChecked, is_off
+// Context menu; item: text, action, optional hotkey (label only), separated, isChecked, is_off, icon
 Item {
     id: menu
     property var entries: []
@@ -63,7 +63,8 @@ Item {
                     enabled: !entry.modelData.is_off; opacity: enabled ? 1 : 0.45
                     hintLabel: entry.modelData.text
                     onTapped: { menu.closeUp(); entry.modelData.action() }
-                    TextLabel { x: 12; anchors.verticalCenter: parent.verticalCenter; text: entry.modelData.text }
+                    Character { visible: !!entry.modelData.icon; x: 10; anchors.verticalCenter: parent.verticalCenter; name: entry.modelData.icon || ""; extent: 18; tint: entry.modelData.isChecked === true ? Tokens.accent : Tokens.text2 }
+                    TextLabel { x: entry.modelData.icon ? 38 : 12; anchors.verticalCenter: parent.verticalCenter; text: entry.modelData.text }
                     TextLabel { anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter } styleName: "male"; text: entry.modelData.hotkey || "" }
                     Character { visible: entry.modelData.isChecked === true; anchors { right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter } name: "checkmark"; extent: 16; tint: Tokens.accent }
                     }
