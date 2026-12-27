@@ -1,4 +1,4 @@
-// Generated from docs/specification/tokens.json. Do not edit, run node docs/specification/tokens.mjs
+// Generated from tokens.json. Do not edit, run node tokens.mjs
 pragma Singleton
 import QtQuick
 import Design.Core
@@ -220,6 +220,7 @@ QtObject {
     readonly property int sizeSwitcherHeight: 26
     readonly property int sizePreviewWidth: 216
     readonly property int sizePreviewHeight: 112
+    readonly property int sizeContentWidth: 880
     readonly property int focusWidth: 2
     readonly property int focusGap: 2
     readonly property int depthShadowOverhang: 72

@@ -17,6 +17,7 @@ Rectangle {
     height: Math.max(Tokens.sizeTargetTouch, textLabel.height + 2 * Tokens.space3)
     radius: Tokens.radiusL
     color: Tokens.raised
+    border { width: Tokens.frame; color: Tokens.margin }
     z: 20
     Accessible.role: Accessible.AlertMessage
     Accessible.name: text

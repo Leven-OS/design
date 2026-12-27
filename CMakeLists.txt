@@ -54,3 +54,8 @@ list(JOIN sizes "," folders)
 file(CONFIGURE OUTPUT ${pack}/index.theme CONTENT "[Icon Theme]\nName=${PROJECT_ID}\nInherits=Papirus-Dark,breeze-dark,breeze,hicolor\nDirectories=${folders}\n${partitions}" @ONLY)
 install(DIRECTORY ${pack} DESTINATION ${KDE_INSTALL_ICONDIR})
 translate(design design)
+
+option(EXAMPLES "Build the starter app and the component gallery" OFF)
+if(EXAMPLES)
+    add_subdirectory(examples)
+endif()

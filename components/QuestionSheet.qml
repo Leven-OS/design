@@ -18,6 +18,7 @@ Item {
         width: Math.min(sheetColor.breadth, parent.width - 2 * Tokens.space4)
         height: Math.min(parent.height - 2 * Tokens.space4, head.height + column.height + footer.height)
         radius: Tokens.radiusM; color: Tokens.raised
+        border { width: Tokens.frame; color: Tokens.margin }
         Accessible.role: Accessible.Dialog
         Accessible.name: sheetColor.headline
         Column {

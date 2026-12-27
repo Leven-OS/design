@@ -11,7 +11,7 @@ Flickable {
     property alias beside: besideHeading.data
     readonly property int margin: width < 640 ? Tokens.space5 : 44
     // Cards do not stretch on wide windows
-    readonly property int contentBreadth: Math.min(width - 2 * margin, 880)
+    readonly property int contentBreadth: Math.min(width - 2 * margin, Tokens.sizeContentWidth)
     // Open subpage and its titles: { vpn: "VPN" }; empty = main
     property string cast
     property var parts: ({})

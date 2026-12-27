@@ -1,4 +1,4 @@
-// Generated from docs/specification/tokens.json. Do not edit, run node docs/specification/tokens.mjs
+// Generated from tokens.json. Do not edit, run node tokens.mjs
 #pragma once
 struct FontSet { const char *id, *text, *accentFamily; };
 inline constexpr FontSet FontSets[] = {
