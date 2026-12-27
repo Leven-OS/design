@@ -12,11 +12,11 @@ Item {
     anchors.fill: parent
     visible: false
     property Item before: null
+    property point place
     function reveal(element, x, y, id) {
         subject = id
         const p = element.mapToItem(menu, x, y)
-        card.x = Math.max(8, Math.min(p.x, width - card.width - 8))
-        card.y = Math.max(8, Math.min(p.y, height - card.height - 8))
+        place = Qt.point(p.x, p.y)
         if (!visible) before = menu.Window.activeFocusItem
         visible = true
         forceActiveFocus()
@@ -46,6 +46,8 @@ Item {
     MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onPressed: menu.closeUp(); onWheel: menu.closeUp() }
     Rectangle {
         id: card
+        // Follows the height, entries are laid out a moment later
+        x: Math.max(8, Math.min(menu.place.x, menu.width - width - 8)); y: Math.max(8, Math.min(menu.place.y, menu.height - height - 8))
         width: menu.breadth; height: column.height + 12
         radius: Tokens.radiusM
         color: Tokens.raised; border { width: 1; color: Tokens.margin }

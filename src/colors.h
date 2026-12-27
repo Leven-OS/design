@@ -127,11 +127,10 @@ inline constexpr QRgb Terminal[2][6] = {{0xffa5281d, 0xff0d6a3d, 0xff6f4e00, 0xf
 // Windows with a light left strip: window class suffix, strip width, minimum window width
 inline constexpr struct { const char *className; int breadth, od; } SideWindows[] = {
     {".settings", 272, 0},
-    {".files", 208, 720},
     {".tasks", 208, 760},
 };
 // Windows that draw their own top row: window class suffix
-inline constexpr const char *OwnHeader[] = {".calendar"};
+inline constexpr const char *OwnHeader[] = {".calendar", ".files"};
 inline constexpr int TitleBar = 42, WheelTurn = 22, ShadowOverhang = 72, Space = 8;
 inline constexpr double Scrim = 0.14, Saturation = 1.7;
 }

@@ -10,6 +10,8 @@ Window {
     default property alias contents: body.data
     color: "transparent"
     property int sidebar: 0
+    // The strip may start below a row over the whole width
+    property int sidebarTop: 0
     // Draws its own top row with WindowControls, the decoration keeps only corners and shadow
     property bool ownHeader: false
     readonly property int titleBar: ownHeader ? 0 : Tokens.sizeTitleBar
@@ -36,10 +38,11 @@ Window {
     function blur() { if (visible) Glass.blur(window, Qt.rect(0, 0, width, height), 0, false) }
 
     Rectangle {
-        anchors.fill: parent; anchors.leftMargin: window.sidebar
+        anchors.fill: parent; anchors.leftMargin: window.sidebar; anchors.topMargin: window.sidebarTop
         color: Tokens.topSurface
     }
-    Rectangle { visible: window.sidebar > 0; width: window.sidebar; height: parent.height; color: window.active ? Tokens.sidebarSurface : Tokens.sidebar }
+    Rectangle { visible: window.sidebarTop > 0; width: parent.width; height: window.sidebarTop; color: Tokens.topSurface }
+    Rectangle { visible: window.sidebar > 0; y: window.sidebarTop; width: window.sidebar; height: parent.height - y; color: window.active ? Tokens.sidebarSurface : Tokens.sidebar }
     Item { id: body; anchors.fill: parent }
     // Background window dims, the title bar is dimmed by decoration/decoration.cpp
     Rectangle { anchors.fill: parent; z: 900; color: Tokens.shadow; opacity: window.active ? 0 : Tokens.depthScrim; visible: opacity > 0; Behavior on opacity { NumberAnimation { duration: Tokens.durationSmall } } }
