@@ -10,7 +10,7 @@ PushButton {
     // Takes something that cannot be restored
     property bool dangerous: false
     property int least: 0
-    property color tint: main || dangerous ? Tokens.onFill : Tokens.text
+    property color tint: main || dangerous ? Tokens.fillText : Tokens.text
     width: Math.max(least, (character ? 38 : Tokens.space4) + textLabel.implicitWidth + Tokens.space4); height: Tokens.sizeControl
     backdrop: dangerous ? Tokens.closeAction : Tokens.button
     hintLabel: text

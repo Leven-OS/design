@@ -14,7 +14,7 @@ Item {
         anchors { left: name.right; leftMargin: Tokens.space3; right: parent.right; rightMargin: Tokens.space4 }
         y: name.y
         text: line.value; readOnly: true; selectByMouse: true; textFormat: TextEdit.PlainText; wrapMode: TextEdit.Wrap; activeFocusOnTab: false
-        color: Tokens.text; selectionColor: Tokens.fill; selectedTextColor: Tokens.onFill
+        color: Tokens.text; selectionColor: Tokens.fill; selectedTextColor: Tokens.fillText
         font.pixelSize: Tokens.fontText; font.weight: Tokens.weightText
         Accessible.role: Accessible.StaticText
         Accessible.name: line.label + ": " + line.value

@@ -26,7 +26,7 @@ Rectangle {
     TextInput {
         id: input
         anchors { left: pole.character ? marker.right : parent.left; right: parent.right; leftMargin: Tokens.space2; rightMargin: Tokens.space2; verticalCenter: parent.verticalCenter }
-        color: Tokens.text; selectionColor: Tokens.fill; selectedTextColor: Tokens.onFill
+        color: Tokens.text; selectionColor: Tokens.fill; selectedTextColor: Tokens.fillText
         font.family: Tokens.fontFamily; font.pixelSize: Tokens.fontText; font.weight: Tokens.weightText
         // The default password dots are almost letter-sized
         passwordCharacter: "•"

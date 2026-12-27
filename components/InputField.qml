@@ -19,7 +19,7 @@ Rectangle {
         TextEdit {
             id: input
             width: scrollTarget.width; height: Math.max(implicitHeight, scrollTarget.height)
-            color: Tokens.text; selectionColor: Tokens.fill; selectedTextColor: Tokens.onFill
+            color: Tokens.text; selectionColor: Tokens.fill; selectedTextColor: Tokens.fillText
             font.family: Tokens.fontFamily; font.pixelSize: Tokens.fontText; font.weight: Tokens.weightText
             wrapMode: TextEdit.Wrap; textFormat: TextEdit.PlainText
             selectByMouse: true; activeFocusOnTab: true
