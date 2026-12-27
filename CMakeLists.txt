@@ -26,7 +26,7 @@ qt_add_qml_module(design URI Design VERSION 1.0 RESOURCE_PREFIX /
     QML_FILES Tokens.qml ${items}
     RESOURCES components/searching.js wallpapers/mint.jpg wallpapers/blue.jpg wallpapers/purple.jpg wallpapers/raspberry.jpg wallpapers/apricot.jpg wallpapers/stone.jpg)
 target_include_directories(design PUBLIC src)
-target_link_libraries(design PUBLIC savedData Qt6::Gui Qt6::Qml Qt6::Quick KF6::WindowSystem PRIVATE KF6::I18n)
+target_link_libraries(design PUBLIC savedData Qt6::Gui Qt6::Qml Qt6::Quick Qt6::DBus KF6::WindowSystem PRIVATE KF6::I18n)
 
 file(GLOB fonts CONFIGURE_DEPENDS fonts/*.ttf fonts/*.txt)
 file(COPY ${fonts} DESTINATION ${CMAKE_BINARY_DIR}/share/fonts/${PROJECT_ID})

@@ -21,7 +21,7 @@ Item {
         motion.stop()
         motion.to = expanded ? 1 : 0
         motion.duration = expanded ? Tokens.durationLarge : Tokens.durationSmall
-        motion.easing.bezierCurve = expanded ? Tokens.entranceCurve : Tokens.exitCurve
+        motion.easing.bezierCurve = expanded ? Tokens.moveCurve : Tokens.exitCurve
         motion.start()
     }
     NumberAnimation { id: motion; target: area; property: "procedure"; easing.type: Easing.BezierSpline }

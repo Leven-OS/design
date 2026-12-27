@@ -103,4 +103,13 @@
   <message><source>Videos</source><translation>Videa</translation></message>
   <message><source>Your folders: %1</source><translation>Vaše složky: %1</translation></message>
 </context>
+<context><name>WindowControls</name>
+  <message><source>Minimize</source><translation>Minimalizovat</translation></message>
+  <message><source>Restore</source><translation>Obnovit velikost</translation></message>
+  <message><source>Maximize (right click for layouts)</source><translation>Maximalizovat (pravé tlačítko: rozvržení)</translation></message>
+  <message><source>Close</source><translation>Zavřít</translation></message>
+</context>
+<context><name>GrowingSearch</name>
+  <message><source>Close search</source><translation>Zavřít hledání</translation></message>
+</context>
 </TS>

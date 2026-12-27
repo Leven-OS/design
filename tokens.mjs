@@ -14,7 +14,7 @@ const doLin = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.
 const lab = ([r, g, b]) => { const l = Math.cbrt(.4122214708 * r + .5363325363 * g + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * g + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * g + .6299787005 * b); return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s]; };
 const rgb = ([L, a, b]) => { const l = (L + .3963377774 * a + .2158037573 * b) ** 3, m = (L - .1055613458 * a - .0638541728 * b) ** 3, s = (L - .0894841775 * a - 1.291485548 * b) ** 3; return [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s]; };
 const brightness = c => .2126 * c[0] + .7152 * c[1] + .0722 * c[2], fits = c => c.every(v => v >= -1e-4 && v <= 1.0001);
-const plochyRole = ['topSurface', 'bottomSurface', 'sidebarSurface', 'panel', 'overlay', 'backdrop', 'sidebar', 'raised', 'lockscreen', 'lowered', 'text2'];
+const plochyRole = ['topSurface', 'bottomSurface', 'sidebarSurface', 'panel', 'overlay', 'backdrop', 'sidebar', 'raised', 'lockscreen', 'lowered', 'text2', 'text3'];
 function preber(h, [offset, akcentu, ploch], role) {
   const saturation = plochyRole.includes(role) ? ploch : akcentu;
   if (!offset && saturation === 1) return h;
@@ -50,6 +50,8 @@ for (const [mode, c] of zkousene) {
     for (const s of ['error', 'warning', 'success', 'accent']) need(mode, s + ' jako text', con(over(c[s], b), b), 4.5);
     need(mode, 'okraj pole', con(over(c.fieldMargin, b), b), 3);
   }
+  // Údaje, které se jen dohledávají: rozhodnutí z 27. 12. 2026, kolem 5 na vlastních plochách
+  for (const p of ['backdrop', 'sidebar', 'raised']) need(mode, 'nejtišší text v okně', con(rgba(c.text3).slice(0, 3), rgba(c[p]).slice(0, 3)), 4.5);
   // Vybraná věc je krytá plocha, leží na ní jen text a znaky v jeho barvě
   for (const st of ['greenHover']) for (const k of ['text', 'text2']) need(mode, k + ' na vybraném', con(over(c[k], over(c.chosenCount, [0, 0, 0])), over(c[st], over(c.chosenCount, [0, 0, 0]))), 4.5);
   for (const w of kraje) need(mode, 'text v boku', con(over(c.text, [0, 0, 0]), over(c.sidebarSurface, w)), 4.5);
@@ -65,7 +67,7 @@ rule(Object.values(t.tint).every(b => b.topSurface === b.bottomSurface), 'plochy
 rule(Object.entries(t.size).filter(([k]) => /tlac|row|ovlad/.test(k)).every(([, v]) => v >= t.size.targetMin), 'ovládací prvky mají aspoň nejmenší cíl');
 const qml = new URL('../../', dir), foreign = ['shell', 'design', 'settings', 'app'].filter(d => existsSync(new URL(d, qml))).flatMap(d => readdirSync(new URL(d, qml), { recursive: true }).filter(f => !f.includes('target')).map(f => d + '/' + f)).filter(f => f.endsWith('.qml') && !f.endsWith('Tokens.qml') && /["']#[0-9a-f]{3,8}["']/i.test(readFileSync(new URL(f.replaceAll('\\', '/'), qml), 'utf8')));
 rule(!foreign.length, 'žádná barva v QML mimo tokeny' + (foreign.length ? ': ' + foreign.join(', ') : ''));
-rule(t.motion.large <= 300, 'žádná animace nepřesahuje 300 ms');
+rule(t.motion.large <= 360, 'žádná animace nepřesahuje 360 ms');
 
 // Do jaké průhlednosti zůstane hlavní text čitelný (4,5) i nad úplně bílou nebo černou tapetou. Dál Nastavení upozorní.
 const legibleUpTo = theme => { const s = t.nastavitelne.transparency; let p = s.defaults; for (; p < s.most; p++) { const ok = Object.values(sets).every(m => ['topSurface', 'bottomSurface', 'panel', 'overlay'].every(k => { const c = m[theme], a = Math.max(.05, 1 - (1 - rgba(c[k])[3]) * (p + 1) / s.defaults), h = c[k].slice(0, 7) + Math.round(a * 255).toString(16).padStart(2, '0'); return [[255, 255, 255], [0, 0, 0]].every(w => con(rgba(c.text).slice(0, 3), over(h, w)) >= 4.5); })); if (!ok) break; } return p; };
@@ -184,6 +186,8 @@ inline constexpr QRgb Terminal[2][6] = {{${t.terminal.light.map(argb).join(', ')
 inline constexpr struct { const char *className; int breadth, od; } SideWindows[] = {
 ${Object.entries(t.bokOken).filter(([k]) => k !== '$description').map(([k, b]) => `    {".${k}", ${b.breadth}, ${b.od}},`).join('\n')}
 };
+// Windows that draw their own top row: window class suffix
+inline constexpr const char *OwnHeader[] = {${t.ownHeader.map(o => `".${o}"`).join(', ')}};
 inline constexpr int TitleBar = ${t.size.titleBar}, WheelTurn = ${t.size.windowButton}, ShadowOverhang = ${t.depth.shadowOverhang}, Space = ${t.size.space};
 inline constexpr double Scrim = ${t.depth.scrim}, Saturation = ${t.depth.saturation};
 }

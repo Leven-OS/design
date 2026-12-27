@@ -70,7 +70,7 @@ Item {
             ScriptAction { script: { textLabel.text = messageText.goal; textLabel.y = 6 } }
             ParallelAnimation {
                 NumberAnimation { target: textLabel; property: "opacity"; to: 1; duration: Tokens.durationMedium }
-                NumberAnimation { target: textLabel; property: "y"; to: 0; duration: Tokens.durationMedium; easing.type: Easing.OutCubic }
+                NumberAnimation { target: textLabel; property: "y"; to: 0; duration: Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve }
             }
         }
         TextLabel { id: textLabel; width: parent.width; elide: Text.ElideRight; font.pixelSize: p.textFont; color: p.error ? Tokens.error : Tokens.text2 }
@@ -101,7 +101,7 @@ Item {
             ShapePath {
                 strokeColor: Tokens.fillText; strokeWidth: 2; fillColor: "transparent"; capStyle: ShapePath.RoundCap; joinStyle: ShapePath.RoundJoin
                 trim.end: p.success ? 1 : 0
-                Behavior on trim.end { NumberAnimation { duration: Tokens.reduceMotion ? 0 : 260; easing.type: Easing.OutCubic } }
+                Behavior on trim.end { NumberAnimation { duration: Tokens.reduceMotion ? 0 : Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
                 PathSvg { path: "M5 12.500l4.500 4.500L19 7.500" }
             }
         }
