@@ -36,6 +36,9 @@ class Settings : public QObject
     Q_PROPERTY(int panelSize READ panelSize NOTIFY changed)
     Q_PROPERTY(bool clockDate READ clockDate NOTIFY changed)
     Q_PROPERTY(bool clockSeconds READ clockSeconds NOTIFY changed)
+    Q_PROPERTY(bool clock12h READ clock12h NOTIFY changed)
+    // 0 = by locale, 1 = Monday, 7 = Sunday
+    Q_PROPERTY(int firstDayOfWeek READ firstDayOfWeek NOTIFY changed)
     Q_PROPERTY(bool menuFrequent READ menuFrequent NOTIFY changed)
     Q_PROPERTY(bool snapping READ snapping NOTIFY changed)
     Q_PROPERTY(bool tilingBar READ tilingBar NOTIFY changed)
@@ -53,6 +56,10 @@ class Settings : public QObject
     Q_PROPERTY(int themeFrom READ themeFrom NOTIFY changed)
     Q_PROPERTY(int themeTo READ themeTo NOTIFY changed)
     Q_PROPERTY(bool nightMode READ nightMode NOTIFY changed)
+    Q_PROPERTY(int nightTemperature READ nightTemperature NOTIFY changed)
+    Q_PROPERTY(QString wallpaperFit READ wallpaperFit NOTIFY changed)
+    Q_PROPERTY(QString driveAction READ driveAction NOTIFY changed)
+    Q_PROPERTY(int notificationTimeout READ notificationTimeout NOTIFY changed)
     Q_PROPERTY(bool defaultLook READ defaultLook NOTIFY changed)
 public:
     // readOnly: never writes to disk, for the decoration; the shell owns the file
@@ -80,6 +87,8 @@ public:
     int panelSize() const { return number(QStringLiteral("panelSize"), BoundPanelSize); }
     bool clockDate() const { return yes(QStringLiteral("clockDate"), true); }
     bool clockSeconds() const { return yes(QStringLiteral("clockSeconds"), false); }
+    bool clock12h() const { return yes(QStringLiteral("clock12h"), false); }
+    int firstDayOfWeek() const { return m_data.value(QStringLiteral("firstDayOfWeek")).toInt(0); }
     bool menuFrequent() const { return yes(QStringLiteral("menuFrequent"), true); }
     bool snapping() const { return yes(QStringLiteral("snapping"), true); }
     bool tilingBar() const { return yes(QStringLiteral("tilingBar"), true); }
@@ -98,6 +107,10 @@ public:
     int themeTo() const { return minute(QStringLiteral("themeTo"), 7 * 60); }
     QJsonValue value(const QString &key) const { return m_data.value(key); }
     bool nightMode() const { return yes(QStringLiteral("nightMode"), false); }
+    int nightTemperature() const { return qBound(1700, m_data.value(QStringLiteral("nightTemperature")).toInt(4000), 6500); }
+    QString wallpaperFit() const { return m_data.value(QStringLiteral("wallpaperFit")).toString(QStringLiteral("crop")); }
+    QString driveAction() const { return m_data.value(QStringLiteral("driveAction")).toString(QStringLiteral("ask")); }
+    int notificationTimeout() const { return qBound(3, m_data.value(QStringLiteral("notificationTimeout")).toInt(6), 15); }
     bool introDone() const { return yes(QStringLiteral("introDone"), false); }
     bool defaultLook() const;
 
