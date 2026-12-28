@@ -57,6 +57,7 @@
         <source>No sound device was found.</source>
         <translation>No sound device was found.</translation>
     </message>
+  <message><source>No microphone was found.</source><translation>Nenašel se žádný mikrofon.</translation></message>
 </context>
 <context>
     <name>Message</name>
