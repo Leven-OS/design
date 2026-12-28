@@ -56,6 +56,10 @@ class Settings : public QObject
     Q_PROPERTY(int themeFrom READ themeFrom NOTIFY changed)
     Q_PROPERTY(int themeTo READ themeTo NOTIFY changed)
     Q_PROPERTY(bool nightMode READ nightMode NOTIFY changed)
+    Q_PROPERTY(int nightTemperature READ nightTemperature NOTIFY changed)
+    Q_PROPERTY(QString wallpaperFit READ wallpaperFit NOTIFY changed)
+    Q_PROPERTY(QString driveAction READ driveAction NOTIFY changed)
+    Q_PROPERTY(int notificationTimeout READ notificationTimeout NOTIFY changed)
     Q_PROPERTY(bool defaultLook READ defaultLook NOTIFY changed)
 public:
     // readOnly: never writes to disk, for the decoration; the shell owns the file
@@ -103,6 +107,10 @@ public:
     int themeTo() const { return minute(QStringLiteral("themeTo"), 7 * 60); }
     QJsonValue value(const QString &key) const { return m_data.value(key); }
     bool nightMode() const { return yes(QStringLiteral("nightMode"), false); }
+    int nightTemperature() const { return qBound(1700, m_data.value(QStringLiteral("nightTemperature")).toInt(4000), 6500); }
+    QString wallpaperFit() const { return m_data.value(QStringLiteral("wallpaperFit")).toString(QStringLiteral("crop")); }
+    QString driveAction() const { return m_data.value(QStringLiteral("driveAction")).toString(QStringLiteral("ask")); }
+    int notificationTimeout() const { return qBound(3, m_data.value(QStringLiteral("notificationTimeout")).toInt(6), 15); }
     bool introDone() const { return yes(QStringLiteral("introDone"), false); }
     bool defaultLook() const;
 
