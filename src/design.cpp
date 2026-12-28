@@ -7,13 +7,17 @@
 #include "controls.h"
 #include "window-memory.h"
 #include "glass.h"
+#if __has_include(<KLocalizedString>)
 #include <KLocalizedString>
+#endif
 #include <QGuiApplication>
 #include <QIcon>
 #include <QQmlEngine>
 #include <QTimer>
 #include <QTranslator>
+#ifdef __GLIBC__
 #include <malloc.h>
+#endif
 
 using namespace Qt::StringLiterals;
 
@@ -27,9 +31,11 @@ void Design::loadAllFonts()
 
 Settings *Design::prepare(QGuiApplication &app, const char *translationName)
 {
+#ifdef __GLIBC__
     // Startup memory is kept by the C library; trimmed twice because some loads later
     for (const int za : {4'000, 15'000})
         QTimer::singleShot(za, &app, [] { malloc_trim(0); });
+#endif
 
     // Shared components and platform libraries have their own translations
     for (const char *name : {"design", "services", "language", "programs", translationName}) {
@@ -38,9 +44,11 @@ Settings *Design::prepare(QGuiApplication &app, const char *translationName)
             app.installTranslator(translator);
     }
 
+#if __has_include(<KLocalizedString>)
     // KDE libraries are translated only when a translation domain is set
     if (KLocalizedString::applicationDomain().isEmpty())
         KLocalizedString::setApplicationDomain("kio6");
+#endif
 
     auto *settings = new Settings(Settings::path(), &app);
     const auto alignFont = [settings, &app, ted = QString()]() mutable {

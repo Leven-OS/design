@@ -19,6 +19,11 @@ target_link_libraries(savedData PUBLIC Qt6::Gui)
 
 # Shared look base: tokens, components, font, wallpapers, settings; for shell and apps
 file(GLOB items RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS components/*.qml)
+if(PORTABLE)
+    list(REMOVE_ITEM items components/Icon.qml)
+    list(APPEND items portable/Icon.qml)
+    set_source_files_properties(portable/Icon.qml PROPERTIES QT_RESOURCE_ALIAS components/Icon.qml)
+endif()
 qt_add_library(design STATIC)
 set_source_files_properties(Tokens.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_qml_module(design URI Design VERSION 1.0 RESOURCE_PREFIX /
@@ -26,11 +31,20 @@ qt_add_qml_module(design URI Design VERSION 1.0 RESOURCE_PREFIX /
     QML_FILES Tokens.qml ${items}
     RESOURCES components/searching.js wallpapers/mint.jpg wallpapers/blue.jpg wallpapers/purple.jpg wallpapers/raspberry.jpg wallpapers/apricot.jpg wallpapers/stone.jpg)
 target_include_directories(design PUBLIC src)
-target_link_libraries(design PUBLIC savedData Qt6::Gui Qt6::Qml Qt6::Quick KF6::WindowSystem PRIVATE KF6::I18n)
+target_link_libraries(design PUBLIC savedData Qt6::Gui Qt6::Qml Qt6::Quick)
+if(NOT PORTABLE)
+    target_link_libraries(design PUBLIC KF6::WindowSystem PRIVATE KF6::I18n)
+endif()
 
 file(GLOB fonts CONFIGURE_DEPENDS fonts/*.ttf fonts/*.txt)
 file(COPY ${fonts} DESTINATION ${CMAKE_BINARY_DIR}/share/fonts/${PROJECT_ID})
 install(FILES ${fonts} DESTINATION ${KDE_INSTALL_DATADIR}/fonts/${PROJECT_ID})
+
+translate(design design)
+
+if(PORTABLE)
+    return()
+endif()
 
 # Our icon set, each image once with system names as links; gaps filled by the parent set
 set(pack ${CMAKE_BINARY_DIR}/share/icons/${PROJECT_ID})
@@ -53,4 +67,3 @@ endforeach()
 list(JOIN sizes "," folders)
 file(CONFIGURE OUTPUT ${pack}/index.theme CONTENT "[Icon Theme]\nName=${PROJECT_ID}\nInherits=Papirus-Dark,breeze-dark,breeze,hicolor\nDirectories=${folders}\n${partitions}" @ONLY)
 install(DIRECTORY ${pack} DESTINATION ${KDE_INSTALL_ICONDIR})
-translate(design design)
