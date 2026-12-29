@@ -37,8 +37,6 @@ build-options:
   append-path: /usr/lib/sdk/rust-stable/bin
   # Rust libraries are downloaded during the build
   build-args: [--share=network]
-  env:
-    CARGO_HOME: /run/build/cargo
 modules:
 Y
     [ ! -f "$app/packaging/flatpak-modules.yml" ] || cat "$app/packaging/flatpak-modules.yml"
@@ -52,6 +50,10 @@ Y
       - {type: dir, path: sources/platform, dest: parts/platform}
   - name: $name
     buildsystem: cmake-ninja
+    # Inside the module folder, the only one kept: generated headers link into it
+    build-options:
+      env:
+        CARGO_HOME: /run/build/$name/cargo
     config-opts: [-DCMAKE_BUILD_TYPE=Release, -DPARTS=/run/build/$name/parts]
     post-install:
       - sed -i 's/^Icon=.*/Icon=$id/' /app/share/applications/$id.desktop
