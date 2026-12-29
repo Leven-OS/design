@@ -1,7 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Leven OS contributors
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "glass.h"
+#if __has_include(<KWindowEffects>)
 #include <KWindowEffects>
+#endif
 #include <QPainterPath>
 
 void Glass::blur(QQuickWindow *window, const QRectF &rectangle, qreal corner, bool clickOnlyHere)
@@ -45,7 +47,9 @@ void Glass::write(QQuickWindow *window, const QRegion &area)
 void Glass::use_it(QQuickWindow *window)
 {
     const QRegion area = m_areas.value(window);
+#if __has_include(<KWindowEffects>)
     KWindowEffects::enableBlurBehind(window, m_isOn && !area.isEmpty(), area);
+#endif
     window->requestUpdate();
 }
 

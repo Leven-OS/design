@@ -27,6 +27,8 @@ Item {
     property int overhangBottom: 0
     property int overhangAbove: 0
     default property alias contents: innerContent.data
+    // Set to let the button be dragged out as this data
+    property var dragData: null
     signal tapped()
     signal middle()
     signal rightClick(real x, real y)
@@ -65,6 +67,7 @@ Item {
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
         onWheel: u => { if (u.angleDelta.y !== 0) element.wheelTurn(u.angleDelta.y > 0 ? 1 : -1); u.accepted = false }
         onClicked: u => u.button === Qt.LeftButton ? element.tapped() : u.button === Qt.MiddleButton ? element.middle() : element.rightClick(u.x, u.y)
+        Loader { active: element.dragData !== null; sourceComponent: DragSource { grip: mouse; picture: element; mimeData: () => element.dragData } }
     }
     // Above the click area so a button inside a button works
     Item { id: innerContent; anchors.fill: parent }

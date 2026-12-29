@@ -1,21 +1,57 @@
-files system-file-manager org.kde.dolphin folder inode-directory folder-documents folder-download folder-downloads folder-pictures folder-images folder-music folder-videos folder-video user-home folder-home folder-open user-desktop folder-desktop network-workgroup
+files system-file-manager org.kde.dolphin
 web internet-web-browser web-browser
 mail internet-mail mail-client mail-message message-rfc822
-photos multimedia-photo-viewer image-x-generic image-jpeg image-png image-gif image-webp image-svg+xml image-tiff image-bmp
-player multimedia-video-player video-x-generic video-mp4 video-x-matroska video-webm video-quicktime video-x-msvideo
-music multimedia-audio-player audio-x-generic audio-mpeg audio-mp4 audio-flac audio-x-wav audio-x-vorbis+ogg audio-ogg
-notes accessories-text-editor text-plain text-x-generic text-markdown
-calculator accessories-calculator
-pdf application-pdf
+photos multimedia-photo-viewer org.kde.gwenview
+player multimedia-video-player org.kde.elisa
+music multimedia-audio-player
+notes accessories-text-editor org.kde.kate
+calculator accessories-calculator org.kde.kcalc
+pdf application-pdf org.kde.okular
 performance utilities-system-monitor
-store plasmadiscover system-software-install system-software-update
-terminal utilities-terminal
+store software-store plasmadiscover org.kde.discover system-software-update
+downloads system-software-install
+terminal utilities-terminal org.kde.konsole
 settings preferences-system systemsettings
 calendar office-calendar text-calendar
 screenshot applets-screenshooter spectacle
-archive ark application-zip application-x-7z-compressed application-x-tar application-x-compressed-tar application-x-xz-compressed-tar application-x-bzip-compressed-tar application-vnd.rar application-x-rar application-x-archive package-x-generic
-doc x-office-document application-vnd.oasis.opendocument.text application-msword application-vnd.openxmlformats-officedocument.wordprocessingml.document application-rtf
-table x-office-spreadsheet application-vnd.oasis.opendocument.spreadsheet application-vnd.ms-excel application-vnd.openxmlformats-officedocument.spreadsheetml.sheet text-csv
-slideshow x-office-presentation application-vnd.oasis.opendocument.presentation application-vnd.ms-powerpoint application-vnd.openxmlformats-officedocument.presentationml.presentation
+clock org.gnome.clocks
+installer calamares org.levenos.launcher
+archive ark
 painting kolourpaint applications-graphics
+folder inode-directory folder-open
+folder-home user-home
+folder-desktop user-desktop
+folder-documents
+folder-download folder-downloads
+folder-music
+folder-pictures folder-images
+folder-videos folder-video
+folder-network network-workgroup folder-remote
+user-trash
+user-trash-full
 file unknown application-octet-stream
+file-text text-plain text-x-generic text-markdown
+file-doc doc x-office-document application-vnd.oasis.opendocument.text application-msword application-vnd.openxmlformats-officedocument.wordprocessingml.document application-rtf
+file-table table x-office-spreadsheet application-vnd.oasis.opendocument.spreadsheet application-vnd.ms-excel application-vnd.openxmlformats-officedocument.spreadsheetml.sheet text-csv
+file-slideshow slideshow x-office-presentation application-vnd.oasis.opendocument.presentation application-vnd.ms-powerpoint application-vnd.openxmlformats-officedocument.presentationml.presentation
+file-image image-x-generic image-jpeg image-png image-gif image-webp image-svg+xml image-tiff image-bmp
+file-video video-x-generic video-mp4 video-x-matroska video-webm video-quicktime video-x-msvideo
+file-audio audio-x-generic audio-mpeg audio-mp4 audio-flac audio-x-wav audio-x-vorbis+ogg audio-ogg
+file-archive application-zip application-x-7z-compressed application-x-tar application-x-compressed-tar application-x-xz-compressed-tar application-x-bzip-compressed-tar application-vnd.rar application-x-rar application-x-archive package-x-generic
+wifi-excellent network-wireless-signal-excellent network-wireless-connected-100 network-wireless network-wireless-signal-excellent-symbolic
+wifi-good network-wireless-signal-good network-wireless-connected-75 network-wireless-signal-good-symbolic
+wifi-ok network-wireless-signal-ok network-wireless-connected-50 network-wireless-signal-ok-symbolic
+wifi-weak network-wireless-signal-weak network-wireless-connected-25 network-wireless-signal-weak-symbolic
+wifi-none network-wireless-signal-none network-wireless-connected-00 network-wireless-signal-none-symbolic
+wifi-offline network-wireless-offline network-wireless-disconnected network-wireless-offline-symbolic
+application-menu open-menu open-menu-symbolic
+system-shutdown
+system-lock-screen
+audio-volume-high audio-volume-high-symbolic
+audio-volume-medium audio-volume-low audio-volume-medium-symbolic audio-volume-low-symbolic
+audio-volume-muted audio-volume-muted-symbolic
+battery-full battery-good battery-full-symbolic battery-good-symbolic
+battery-low battery-caution battery-low-symbolic battery-caution-symbolic
+battery-charging battery-full-charging battery-good-charging battery-low-charging battery-charging-symbolic
+drive-harddisk
+drive-removable-media drive-removable-media-usb

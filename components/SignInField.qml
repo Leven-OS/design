@@ -23,6 +23,9 @@ Item {
     signal confirmed(string text)
     signal generic()
     signal cancelled()
+    // Shown in the empty field, e.g. going back to the password
+    property string otherWay
+    signal otherWayChosen()
     signal writer()
     function takeFocus() { pole.takeFocus() }
     // Shake and clear; with reduced motion only the message shows
@@ -48,7 +51,7 @@ Item {
         input.inputMethodHints: p.secret ? Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase : Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
         input.font.pixelSize: p.textFont
         input.anchors.leftMargin: Tokens.space4
-        input.anchors.rightMargin: button.width + Tokens.space3 + (isLarge.visible ? isLarge.width + Tokens.space2 : 0) + (eye.visible ? eye.width : 0)
+        input.anchors.rightMargin: button.width + Tokens.space3 + (isLarge.visible ? isLarge.width + Tokens.space2 : 0) + (eye.visible ? eye.width : 0) + (other.visible ? other.width : 0)
         input.opacity: p.verifying ? 0.6 : p.success ? 0 : 1
         Behavior on input.opacity { NumberAnimation { duration: Tokens.durationMedium } }
         onTextChanged: if (text) p.writer()
@@ -57,7 +60,7 @@ Item {
     }
     Item {
         id: messageText
-        anchors { left: parent.left; right: button.left; leftMargin: Tokens.space4 + 5; rightMargin: Tokens.space2; verticalCenter: parent.verticalCenter }
+        anchors { left: parent.left; right: other.visible ? other.left : button.left; leftMargin: Tokens.space4 + 5; rightMargin: Tokens.space2; verticalCenter: parent.verticalCenter }
         height: textLabel.height
         opacity: p.isFilled || p.success ? 0 : 1
         readonly property string goal: p.message || p.hint
@@ -70,13 +73,20 @@ Item {
             ScriptAction { script: { textLabel.text = messageText.goal; textLabel.y = 6 } }
             ParallelAnimation {
                 NumberAnimation { target: textLabel; property: "opacity"; to: 1; duration: Tokens.durationMedium }
-                NumberAnimation { target: textLabel; property: "y"; to: 0; duration: Tokens.durationMedium; easing.type: Easing.OutCubic }
+                NumberAnimation { target: textLabel; property: "y"; to: 0; duration: Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve }
             }
         }
         TextLabel { id: textLabel; width: parent.width; elide: Text.ElideRight; font.pixelSize: p.textFont; color: p.error ? Tokens.error : Tokens.text2 }
     }
     TextLabel { id: isLarge; visible: p.caps && p.secret && !p.success; anchors { right: eye.visible ? eye.left : button.left; rightMargin: Tokens.space2; verticalCenter: parent.verticalCenter } styleName: "male"; color: Tokens.warning; text: qsTr("Caps Lock") }
     IconButton { id: eye; visible: p.canReveal && p.secret && p.isFilled && !p.success; tooltip: false; width: 40; height: Math.min(40, p.height); anchors { right: button.left; rightMargin: Tokens.space1; verticalCenter: parent.verticalCenter } character: p.revealed ? "noEye" : "eye"; hintLabel: p.revealed ? qsTr("Hide password") : qsTr("Show password"); onTapped: { p.revealed = !p.revealed; pole.takeFocus() } }
+    TextButton {
+        id: other
+        visible: p.otherWay !== "" && !p.isFilled && !p.verifying && !p.success
+        anchors { right: button.left; rightMargin: Tokens.space1; verticalCenter: parent.verticalCenter }
+        height: Math.min(Tokens.sizeControl, p.height); backdrop: "transparent"; text: p.otherWay
+        onTapped: { p.otherWayChosen(); pole.takeFocus() }
+    }
     PushButton {
         id: button
         anchors { right: parent.right; rightMargin: Tokens.space1; verticalCenter: parent.verticalCenter }
@@ -101,7 +111,7 @@ Item {
             ShapePath {
                 strokeColor: Tokens.fillText; strokeWidth: 2; fillColor: "transparent"; capStyle: ShapePath.RoundCap; joinStyle: ShapePath.RoundJoin
                 trim.end: p.success ? 1 : 0
-                Behavior on trim.end { NumberAnimation { duration: Tokens.reduceMotion ? 0 : 260; easing.type: Easing.OutCubic } }
+                Behavior on trim.end { NumberAnimation { duration: Tokens.reduceMotion ? 0 : Tokens.durationMedium; easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.moveCurve } }
                 PathSvg { path: "M5 12.500l4.500 4.500L19 7.500" }
             }
         }

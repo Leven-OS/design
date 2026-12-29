@@ -12,13 +12,18 @@ Item {
     anchors.fill: parent
     visible: false
     property Item before: null
+    // Strip at the bottom the menu must not cover
+    property int bottomInset: 0
+    readonly property bool windowActive: Window.active
+    onWindowActiveChanged: if (!windowActive && visible) closeUp()
+    property point place
     function reveal(element, x, y, id) {
         subject = id
         const p = element.mapToItem(menu, x, y)
-        card.x = Math.max(8, Math.min(p.x, width - card.width - 8))
-        card.y = Math.max(8, Math.min(p.y, height - card.height - 8))
+        place = Qt.point(p.x, p.y)
         if (!visible) before = menu.Window.activeFocusItem
         visible = true
+        appear.restart()
         forceActiveFocus()
     }
     function closeUp() {
@@ -43,12 +48,17 @@ Item {
         else if (e.key === Qt.Key_Up || e.key === Qt.Key_Backtab) offset(false)
         e.accepted = true
     }
-    MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onPressed: menu.closeUp(); onWheel: menu.closeUp() }
+    // A right press goes on to what is below, so another menu opens there at once
+    MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons; onPressed: u => { menu.closeUp(); if (u.button === Qt.RightButton) u.accepted = false } onWheel: menu.closeUp() }
     Rectangle {
         id: card
+        // Follows the height, entries are laid out a moment later
+        x: Math.max(8, Math.min(menu.place.x, menu.width - width - 8)); y: Math.max(8, Math.min(menu.place.y, menu.height - menu.bottomInset - height - 8))
         width: menu.breadth; height: column.height + 12
         radius: Tokens.radiusM
         color: Tokens.raised; border { width: 1; color: Tokens.margin }
+        transform: Translate { id: slide }
+        Appear { id: appear; item: card; shift: slide }
         Column {
             id: column
             x: 6; y: 6; width: parent.width - 12

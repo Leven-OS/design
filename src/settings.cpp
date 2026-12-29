@@ -28,7 +28,7 @@ static const QJsonObject &defaults()
         {u"tint"_s, u"mint"_s},
         {u"wallpaper"_s, QString()},
         {u"textFont"_s, u"sora"_s},
-        {u"icons"_s, u"whitesur"_s},
+        {u"icons"_s, u"ours"_s},
         {u"transparency"_s, BoundTransparency.defaults},
         {u"blurring"_s, BoundBlur.defaults},
         {u"corners"_s, BoundCorners.defaults},
@@ -39,6 +39,7 @@ static const QJsonObject &defaults()
         {u"clockSeconds"_s, false},
         {u"menuFrequent"_s, true},
         {u"snapping"_s, true},
+        {u"snapAssist"_s, true},
         {u"tilingBar"_s, true},
         {u"islandStrip"_s, false},
         {u"nightMode"_s, false},
@@ -67,7 +68,7 @@ static const QJsonObject &defaults()
 static const QStringList &design()
 {
     static const QStringList k{u"dark"_s, u"themeScheduled"_s, u"spaces"_s, u"reduceMotion"_s, u"contrast"_s, u"tint"_s, u"wallpaper"_s, u"textFont"_s, u"icons"_s, u"transparency"_s, u"blurring"_s, u"corners"_s,
-                               u"panelDock"_s, u"panelAutohide"_s, u"panelSize"_s, u"clockDate"_s, u"clockSeconds"_s, u"menuFrequent"_s, u"snapping"_s, u"tilingBar"_s, u"islandStrip"_s};
+                               u"panelDock"_s, u"panelAutohide"_s, u"panelSize"_s, u"clockDate"_s, u"clockSeconds"_s, u"menuFrequent"_s, u"snapping"_s, u"snapAssist"_s, u"tilingBar"_s, u"islandStrip"_s};
     return k;
 }
 
@@ -247,6 +248,20 @@ void Settings::toggle(const QString &key, const QString &id)
     QStringList s = list(key);
     if (!s.removeOne(id))
         s << id;
+    m_data.insert(key, QJsonArray::fromStringList(s));
+    m_unsaved.insert(key, m_data.value(key));
+    save();
+    Q_EMIT changed();
+}
+
+void Settings::place(const QString &key, const QString &id, const QString &before)
+{
+    if (id.isEmpty() || id == before)
+        return;
+    QStringList s = list(key);
+    s.removeAll(id);
+    const int at = s.indexOf(before);
+    s.insert(at < 0 ? s.size() : at, id);
     m_data.insert(key, QJsonArray::fromStringList(s));
     m_unsaved.insert(key, m_data.value(key));
     save();

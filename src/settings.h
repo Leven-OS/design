@@ -38,6 +38,7 @@ class Settings : public QObject
     Q_PROPERTY(bool clockSeconds READ clockSeconds NOTIFY changed)
     Q_PROPERTY(bool menuFrequent READ menuFrequent NOTIFY changed)
     Q_PROPERTY(bool snapping READ snapping NOTIFY changed)
+    Q_PROPERTY(bool snapAssist READ snapAssist NOTIFY changed)
     Q_PROPERTY(bool tilingBar READ tilingBar NOTIFY changed)
     // The island never expands itself, only a strip remains at the top edge
     Q_PROPERTY(bool islandStrip READ islandStrip NOTIFY changed)
@@ -82,6 +83,7 @@ public:
     bool clockSeconds() const { return yes(QStringLiteral("clockSeconds"), false); }
     bool menuFrequent() const { return yes(QStringLiteral("menuFrequent"), true); }
     bool snapping() const { return yes(QStringLiteral("snapping"), true); }
+    bool snapAssist() const { return yes(QStringLiteral("snapAssist"), true); }
     bool tilingBar() const { return yes(QStringLiteral("tilingBar"), true); }
     bool islandStrip() const { return yes(QStringLiteral("islandStrip"), false); }
     bool clipboardHistory() const { return yes(QStringLiteral("clipboardHistory"), false); }
@@ -105,6 +107,9 @@ public:
     Q_INVOKABLE void restoreDefaultLook();
     Q_INVOKABLE void toggleMenu(const QString &id) { toggle(QStringLiteral("pinnedMenu"), id); }
     Q_INVOKABLE void togglePanel(const QString &id) { toggle(QStringLiteral("pinnedPanel"), id); }
+    // Pins before the given one, at the end without it; a pinned one moves there
+    Q_INVOKABLE void placeInMenu(const QString &id, const QString &before) { place(QStringLiteral("pinnedMenu"), id, before); }
+    Q_INVOKABLE void placeOnPanel(const QString &id, const QString &before) { place(QStringLiteral("pinnedPanel"), id, before); }
     static constexpr int Version = 4;
 Q_SIGNALS:
     void changed();
@@ -114,6 +119,7 @@ private:
     int minute(const QString &key, int defaults) const { const int m = m_data.value(key).toInt(defaults); return m >= 0 && m < 1440 ? m : defaults; }
     bool yes(const QString &key, bool defaults) const { return m_data.value(key).toBool(defaults); }
     void toggle(const QString &key, const QString &id);
+    void place(const QString &key, const QString &id, const QString &before);
     void load();
     void loadChange();
     void watch();
