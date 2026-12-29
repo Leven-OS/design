@@ -40,6 +40,7 @@ class Settings : public QObject
     Q_PROPERTY(bool snapping READ snapping NOTIFY changed)
     Q_PROPERTY(bool snapAssist READ snapAssist NOTIFY changed)
     Q_PROPERTY(bool tilingBar READ tilingBar NOTIFY changed)
+    Q_PROPERTY(bool shelfStays READ shelfStays NOTIFY changed)
     // The island never expands itself, only a strip remains at the top edge
     Q_PROPERTY(bool islandStrip READ islandStrip NOTIFY changed)
     Q_PROPERTY(bool clipboardHistory READ clipboardHistory NOTIFY changed)
@@ -85,6 +86,7 @@ public:
     bool snapping() const { return yes(QStringLiteral("snapping"), true); }
     bool snapAssist() const { return yes(QStringLiteral("snapAssist"), true); }
     bool tilingBar() const { return yes(QStringLiteral("tilingBar"), true); }
+    bool shelfStays() const { return yes(QStringLiteral("shelfStays"), true); }
     bool islandStrip() const { return yes(QStringLiteral("islandStrip"), false); }
     bool clipboardHistory() const { return yes(QStringLiteral("clipboardHistory"), false); }
     bool doNotDisturb() const { return yes(QStringLiteral("doNotDisturb"), false); }

@@ -41,6 +41,7 @@ static const QJsonObject &defaults()
         {u"snapping"_s, true},
         {u"snapAssist"_s, true},
         {u"tilingBar"_s, true},
+        {u"shelfStays"_s, true},
         {u"islandStrip"_s, false},
         {u"nightMode"_s, false},
         {u"clipboardHistory"_s, false},
@@ -68,7 +69,7 @@ static const QJsonObject &defaults()
 static const QStringList &design()
 {
     static const QStringList k{u"dark"_s, u"themeScheduled"_s, u"spaces"_s, u"reduceMotion"_s, u"contrast"_s, u"tint"_s, u"wallpaper"_s, u"textFont"_s, u"icons"_s, u"transparency"_s, u"blurring"_s, u"corners"_s,
-                               u"panelDock"_s, u"panelAutohide"_s, u"panelSize"_s, u"clockDate"_s, u"clockSeconds"_s, u"menuFrequent"_s, u"snapping"_s, u"snapAssist"_s, u"tilingBar"_s, u"islandStrip"_s};
+                               u"panelDock"_s, u"panelAutohide"_s, u"panelSize"_s, u"clockDate"_s, u"clockSeconds"_s, u"menuFrequent"_s, u"snapping"_s, u"snapAssist"_s, u"tilingBar"_s, u"islandStrip"_s, u"shelfStays"_s};
     return k;
 }
 
