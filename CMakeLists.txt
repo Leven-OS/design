@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Project authors
 # SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.24)
-project(design VERSION 0.1.0 LANGUAGES C CXX)
+project(design VERSION 26.12.6 LANGUAGES C CXX)
 if(PROJECT_IS_TOP_LEVEL)
     set(PLATFORM_CASTI "")
     include(cmake/parts.cmake)
@@ -11,6 +11,9 @@ endif()
 
 # SPDX-FileCopyrightText: 2026 Leven OS contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
+# Other parts include files from here, wherever design was fetched to
+set(DESIGN_DIR ${CMAKE_CURRENT_SOURCE_DIR} CACHE INTERNAL "")
+
 # Saved settings and colors without QML, also used by the decoration inside KWin
 add_library(savedData STATIC src/settings.cpp src/settings.h src/hue.cpp src/hue.h src/bounds.h src/colors.h)
 set_target_properties(savedData PROPERTIES POSITION_INDEPENDENT_CODE ON)
