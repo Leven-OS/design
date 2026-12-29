@@ -26,6 +26,7 @@ Item {
         y: Tokens.space2; width: parent.width
         height: Math.max(Tokens.sizeTargetTouch, textLabel.implicitHeight + 2 * Tokens.space3, series.height + 2 * Tokens.space1)
         radius: Tokens.radiusM; color: Tokens.raised
+        border { width: Tokens.frame; color: Tokens.margin }
         Character { x: Tokens.space3; anchors.verticalCenter: parent.verticalCenter; name: notice.kind === "success" ? "checkmark" : notice.kind === "info" ? "info" : "warnings"; tint: notice.tint }
         TextLabel { id: textLabel; anchors { left: parent.left; leftMargin: 44; right: series.left; rightMargin: Tokens.space3; verticalCenter: parent.verticalCenter } text: notice.text; wrapMode: Text.WordWrap }
         Row { id: series; anchors { right: cross.left; rightMargin: cross.visible ? 0 : Tokens.space1; verticalCenter: parent.verticalCenter } spacing: Tokens.space1 }

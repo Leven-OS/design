@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
 import Design
+import Design.Core
 
 // Month view with holidays, used by side panel, desktop widget and the Calendar app
 Item {
@@ -20,19 +21,7 @@ Item {
     function goToToday() { year = today.getFullYear(); month = today.getMonth(); chosenOne = today }
     function offset(o) { const d = new Date(year, month + o, 1); year = d.getFullYear(); month = d.getMonth() }
     function same(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate() }
-    // Czech holidays, Easter by Gauss algorithm
-    readonly property bool czech: localTime.name === "cs_CZ"
-    function holiday(d) {
-        if (!czech) return ""
-        const fixed = { "1.1": "Den obnovy samostatného českého státu", "1.5": "Svátek práce", "8.5": "Den vítězství", "5.7": "Den slovanských věrozvěstů Cyrila a Metoděje", "6.7": "Den upálení mistra Jana Husa",
-            "28.9": "Den české státnosti", "28.10": "Den vzniku samostatného československého státu", "17.11": "Den boje za svobodu a demokracii", "24.12": "Štědrý den", "25.12": "1. svátek vánoční", "26.12": "2. svátek vánoční" }
-        const p = fixed[d.getDate() + "." + (d.getMonth() + 1)]
-        if (p) return p
-        const r = d.getFullYear(), a = r % 19, b = Math.floor(r / 100), c = r % 100, e = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30
-        const f = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - e - c % 4) % 7, g = Math.floor((a + 11 * e + 22 * f) / 451), n = e + f - 7 * g + 114
-        const sunday = new Date(r, Math.floor(n / 31) - 1, n % 31 + 1)
-        return same(d, new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() - 2)) ? "Velký pátek" : same(d, new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + 1)) ? "Velikonoční pondělí" : ""
-    }
+    function holiday(d) { return Holidays.name(d) }
     Column {
         id: column
         width: parent.width
@@ -69,7 +58,7 @@ Item {
                         anchors.centerIn: parent; width: Math.min(48, grid.breadth); height: 34
                         activeFocusOnTab: false
                         main: den.isToday; quiet: true; chosen: !den.isToday && cast.same(den.dayDate, cast.chosenOne)
-                        hintLabel: den.dayDate.toLocaleDateString(cast.localTime, "d. MMMM")
+                        hintLabel: den.dayDate.toLocaleDateString(cast.localTime, qsTr("MMMM d"))
                         onTapped: { cast.chosenOne = den.dayDate; if (!den.isThisMonth) { cast.year = den.dayDate.getFullYear(); cast.month = den.dayDate.getMonth() } cast.picked() }
                         TextLabel { anchors.centerIn: parent; text: den.dayDate.getDate(); styleName: den.isToday ? "emphasis" : "text"; color: den.isToday ? Tokens.fillText : Tokens.text; opacity: den.isThisMonth ? 1 : 0.4; font.features: ({ "tnum": 1 }) }
                         // Colored dot is a holiday, neutral an event
@@ -83,6 +72,6 @@ Item {
                 }
             }
         }
-        TextLabel { x: Tokens.space4; width: parent.width - 2 * x; height: visible ? 32 : Tokens.space2; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; color: Tokens.text2; readonly property string s: cast.holiday(cast.chosenOne); visible: s !== ""; text: cast.chosenOne.toLocaleDateString(cast.localTime, "d. MMMM") + ": " + s }
+        TextLabel { x: Tokens.space4; width: parent.width - 2 * x; height: visible ? 32 : Tokens.space2; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight; color: Tokens.text2; readonly property string s: cast.holiday(cast.chosenOne); visible: s !== ""; text: cast.chosenOne.toLocaleDateString(cast.localTime, qsTr("MMMM d")) + ": " + s }
     }
 }

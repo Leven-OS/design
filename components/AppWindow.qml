@@ -10,14 +10,19 @@ Window {
     default property alias contents: body.data
     color: "transparent"
     property int sidebar: 0
+    // The strip may start below a row over the whole width
+    property int sidebarTop: 0
+    // Draws its own top row with WindowControls, the decoration keeps only corners and shadow
+    property bool ownHeader: false
+    readonly property int titleBar: ownHeader ? 0 : Tokens.sizeTitleBar
 
     // First-run size, later sizes are remembered automatically
     property size defaults: Qt.size(1000, 660)
     // Leave room for title bar, panel and gaps
-    readonly property int maxHeight: Screen.height - Tokens.sizeTitleBar - Tokens.panelDimension - 24
+    readonly property int maxHeight: Screen.height - titleBar - Tokens.panelDimension - 24
     // Wayland does not reveal a tiled window, detect by full or half height
     readonly property bool vacant: visibility === Window.Windowed && ![Screen.height, Screen.height - Tokens.panelDimension - Tokens.space].some(v =>
-        Math.abs(height + Tokens.sizeTitleBar - v + 2 * Tokens.space) < 5 || Math.abs(height + Tokens.sizeTitleBar - (v - 3 * Tokens.space) / 2) < 5)
+        Math.abs(height + titleBar - v + 2 * Tokens.space) < 5 || Math.abs(height + titleBar - (v - 3 * Tokens.space) / 2) < 5)
     property bool prepared: false
     function remember() { memory.stop(); if (vacant && width >= minimumWidth && height >= minimumHeight) WindowMemory.save(Qt.size(width, height)) }
     Component.onCompleted: { const v = WindowMemory.extent(defaults, Qt.size(minimumWidth, minimumHeight), Screen.height - maxHeight); width = v.width; height = v.height; prepared = true }
@@ -33,10 +38,11 @@ Window {
     function blur() { if (visible) Glass.blur(window, Qt.rect(0, 0, width, height), 0, false) }
 
     Rectangle {
-        anchors.fill: parent; anchors.leftMargin: window.sidebar
+        anchors.fill: parent; anchors.leftMargin: window.sidebar; anchors.topMargin: window.sidebarTop
         color: Tokens.topSurface
     }
-    Rectangle { visible: window.sidebar > 0; width: window.sidebar; height: parent.height; color: window.active ? Tokens.sidebarSurface : Tokens.sidebar }
+    Rectangle { visible: window.sidebarTop > 0; width: parent.width; height: window.sidebarTop; color: Tokens.topSurface }
+    Rectangle { visible: window.sidebar > 0; y: window.sidebarTop; width: window.sidebar; height: parent.height - y; color: window.active ? Tokens.sidebarSurface : Tokens.sidebar }
     Item { id: body; anchors.fill: parent }
     // Background window dims, the title bar is dimmed by decoration/decoration.cpp
     Rectangle { anchors.fill: parent; z: 900; color: Tokens.shadow; opacity: window.active ? 0 : Tokens.depthScrim; visible: opacity > 0; Behavior on opacity { NumberAnimation { duration: Tokens.durationSmall } } }

@@ -1,0 +1,257 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Leven OS contributors -->
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leven OS — Icon Set Proposals</title>
+<style>
+  @font-face { font-family: Sora; font-weight: 400; src: url(../../../design/fonts/Sora-400.ttf); }
+  @font-face { font-family: Sora; font-weight: 500; src: url(../../../design/fonts/Sora-500.ttf); }
+  @font-face { font-family: Sora; font-weight: 600; src: url(../../../design/fonts/Sora-500.ttf); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Sora, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .sheet {
+    padding: 32px 36px 40px;
+    width: 1420px;
+  }
+  .sheet.dark {
+    background: #161a19;
+    color: #f6f8f7;
+  }
+  .sheet.light {
+    background: #fafbfb;
+    color: #141a18;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(128, 148, 140, 0.22);
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .header .sub {
+    font-size: 13px;
+    opacity: 0.72;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 14px;
+  }
+  .card {
+    border-radius: 10px;
+    padding: 16px 10px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .dark .card {
+    background: #1f2523;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .light .card {
+    background: #eef2f0;
+    border: 1px solid rgba(15, 31, 26, 0.08);
+  }
+  .label {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .size-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .px {
+    font-size: 11px;
+    opacity: 0.55;
+    font-variant-numeric: tabular-nums;
+  }
+  .small-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+    padding-top: 6px;
+    width: 100%;
+    border-top: 1px solid rgba(128, 148, 140, 0.16);
+  }
+  .icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+  }
+  .icon-box svg, .icon-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* Comparison mode */
+  .compare-wrap {
+    width: 1420px;
+    display: flex;
+    flex-direction: column;
+  }
+  .compare-row {
+    display: grid;
+    grid-template-columns: 180px repeat(8, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .dark .compare-row { background: #1f2523; border: 1px solid rgba(255,255,255,0.08); }
+  .light .compare-row { background: #eef2f0; border: 1px solid rgba(15,31,26,0.08); }
+  .compare-row .row-title { font-size: 14px; font-weight: 500; }
+  .compare-row .row-sub { font-size: 12px; opacity: 0.68; margin-top: 3px; }
+  .compare-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .compare-sizes { display: flex; align-items: flex-end; gap: 10px; }
+  .na { font-size: 11px; opacity: 0.45; height: 48px; display: flex; align-items: center; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="../icons.js"></script>
+<script src="direction-a.js"></script>
+<script src="direction-b.js"></script>
+<script>
+const ITEMS = [
+  { id: "settings", label: "Settings", current: "settings" },
+  { id: "files", label: "Files", current: "files" },
+  { id: "store", label: "Store", current: "store" },
+  { id: "calculator", label: "Calculator", current: "calculator" },
+  { id: "calendar", label: "Calendar", current: "calendar" },
+  { id: "folder", label: "Folder", current: "files" },
+  { id: "wifi", label: "Wi-Fi", current: null },
+  { id: "trash", label: "Trash", current: null },
+];
+
+function renderIcon(pack, id, size, theme) {
+  const small = size <= 24;
+  return `<div class="icon-box" style="width:${size}px;height:${size}px">${pack[id]({ small, theme })}</div>`;
+}
+
+function renderSheet(title, subtitle, pack, theme) {
+  const cards = ITEMS.map((item) => `
+    <div class="card">
+      <div class="label">${item.label}</div>
+      <div class="size-block">
+        ${renderIcon(pack, item.id, 128, theme)}
+        <span class="px">128 px</span>
+      </div>
+      <div class="size-block">
+        ${renderIcon(pack, item.id, 48, theme)}
+        <span class="px">48 px</span>
+      </div>
+      <div class="small-row">
+        <div class="size-block">
+          ${renderIcon(pack, item.id, 24, theme)}
+          <span class="px">24</span>
+        </div>
+        <div class="size-block">
+          ${renderIcon(pack, item.id, 16, theme)}
+          <span class="px">16</span>
+        </div>
+      </div>
+    </div>
+  `).join("");
+  return `
+    <section class="sheet ${theme}">
+      <div class="header">
+        <h1>${title}</h1>
+        <span class="sub">${subtitle} · ${theme === "dark" ? "Dark (#161a19)" : "Light (#fafbfb)"}</span>
+      </div>
+      <div class="grid">${cards}</div>
+    </section>
+  `;
+}
+
+function renderCompareBlock(theme) {
+  const currentRow = ITEMS.map((item) => {
+    const svg = item.current && IK[item.current] ? IK[item.current]() : null;
+    if (!svg) return `<div class="compare-cell"><div class="na">missing</div><span class="px">${item.label}</span></div>`;
+    return `
+      <div class="compare-cell">
+        <div class="compare-sizes">
+          <div class="icon-box" style="width:48px;height:48px">${svg}</div>
+          <div class="icon-box" style="width:24px;height:24px">${svg}</div>
+          <div class="icon-box" style="width:16px;height:16px">${svg}</div>
+        </div>
+        <span class="px">${item.label}</span>
+      </div>
+    `;
+  }).join("");
+
+  const packRow = (pack) => ITEMS.map((item) => `
+    <div class="compare-cell">
+      <div class="compare-sizes">
+        ${renderIcon(pack, item.id, 48, theme)}
+        ${renderIcon(pack, item.id, 24, theme)}
+        ${renderIcon(pack, item.id, 16, theme)}
+      </div>
+      <span class="px">${item.label}</span>
+    </div>
+  `).join("");
+
+  return `
+    <section class="sheet ${theme}">
+      <div class="header">
+        <h1>Side-by-Side Comparison (${theme === "dark" ? "Dark" : "Light"})</h1>
+        <span class="sub">48 px · 24 px · 16 px — Current vs Direction A vs Direction B</span>
+      </div>
+      <div class="compare-row">
+        <div><div class="row-title">Current Basic Set</div><div class="row-sub">tools/icons/icons.js</div></div>
+        ${currentRow}
+      </div>
+      <div class="compare-row">
+        <div><div class="row-title">Direction A</div><div class="row-sub">Sculpted Objects</div></div>
+        ${packRow(DIRECTION_A)}
+      </div>
+      <div class="compare-row">
+        <div><div class="row-title">Direction B</div><div class="row-sub">Architectural Tiles</div></div>
+        ${packRow(DIRECTION_B)}
+      </div>
+    </section>
+  `;
+}
+
+const mode = new URLSearchParams(location.search).get("mode") || "all";
+const app = document.getElementById("app");
+if (mode === "a-dark") {
+  app.innerHTML = renderSheet("Direction A — Sculpted Objects", "Free-form tactile silhouettes", DIRECTION_A, "dark");
+} else if (mode === "a-light") {
+  app.innerHTML = renderSheet("Direction A — Sculpted Objects", "Free-form tactile silhouettes", DIRECTION_A, "light");
+} else if (mode === "b-dark") {
+  app.innerHTML = renderSheet("Direction B — Architectural Tiles", "Unified matte-anodized tiles + crisp places", DIRECTION_B, "dark");
+} else if (mode === "b-light") {
+  app.innerHTML = renderSheet("Direction B — Architectural Tiles", "Unified matte-anodized tiles + crisp places", DIRECTION_B, "light");
+} else if (mode === "compare") {
+  app.innerHTML = `<div class="compare-wrap">${renderCompareBlock("dark")}${renderCompareBlock("light")}</div>`;
+} else {
+  app.innerHTML =
+    renderSheet("Direction A — Sculpted Objects", "Free-form tactile silhouettes", DIRECTION_A, "dark") +
+    renderSheet("Direction A — Sculpted Objects", "Free-form tactile silhouettes", DIRECTION_A, "light") +
+    renderSheet("Direction B — Architectural Tiles", "Unified matte-anodized tiles + crisp places", DIRECTION_B, "dark") +
+    renderSheet("Direction B — Architectural Tiles", "Unified matte-anodized tiles + crisp places", DIRECTION_B, "light") +
+    `<div class="compare-wrap">${renderCompareBlock("dark")}${renderCompareBlock("light")}</div>`;
+}
+</script>
+</body>
+</html>

@@ -30,6 +30,9 @@ QString IconSets::name(const Settings &n)
         if (id == QLatin1StringView(s.id) && je(s.darkSet) && je(s.lightSet))
             if (const QString wrapper = QStringLiteral(PROJECT_ID) + u"-"_s + id + (n.dark() ? u"-dark"_s : u"-light"_s); !find(wrapper + u"/index.theme"_s).isEmpty())
                 return wrapper;
+    if (!n.dark())
+        if (const QString light = QStringLiteral(PROJECT_ID) + u"-light"_s; !find(light + u"/index.theme"_s).isEmpty())
+            return light;
     return QStringLiteral(PROJECT_ID);
 }
 
@@ -65,10 +68,10 @@ QVariantList IconSets::sets()
                 }
         v << QVariantMap{{u"id"_s, id}, {u"label"_s, label}, {u"preview"_s, preview}};
     };
+    add(u"ours"_s, u"Leven"_s, QStringLiteral(PROJECT_ID), {u"/96/%1.png"_s});
     for (const auto &s : Sets)
         if (je(s.darkSet) && je(s.lightSet))
             add(QString::fromLatin1(s.id), QString::fromLatin1(s.label), QString::fromLatin1(s.darkSet),
                    {u"/colored/%1.svg"_s, u"/apps/scalable/%1.svg"_s, u"/places/scalable/%1.svg"_s, u"/categories/scalable/%1.svg"_s, u"/scalable/apps/%1.svg"_s, u"/scalable/places/%1.svg"_s, u"/scalable/categories/%1.svg"_s, u"/64x64/apps/%1.svg"_s, u"/64x64/places/%1.svg"_s});
-    add(u"ours"_s, tr("Basic"), QStringLiteral(PROJECT_ID), {u"/96/%1.png"_s});
     return v;
 }
