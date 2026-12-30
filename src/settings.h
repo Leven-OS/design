@@ -44,6 +44,8 @@ class Settings : public QObject
     Q_PROPERTY(bool snapAssist READ snapAssist NOTIFY changed)
     Q_PROPERTY(bool tilingBar READ tilingBar NOTIFY changed)
     Q_PROPERTY(bool shelfStays READ shelfStays NOTIFY changed)
+    Q_PROPERTY(int nightTemperature READ nightTemperature NOTIFY changed)
+    Q_PROPERTY(QString wallpaperFit READ wallpaperFit NOTIFY changed)
     // The island never expands itself, only a strip remains at the top edge
     Q_PROPERTY(bool islandStrip READ islandStrip NOTIFY changed)
     Q_PROPERTY(bool clipboardHistory READ clipboardHistory NOTIFY changed)
@@ -92,6 +94,8 @@ public:
     bool snapAssist() const { return yes(QStringLiteral("snapAssist"), true); }
     bool tilingBar() const { return yes(QStringLiteral("tilingBar"), true); }
     bool shelfStays() const { return yes(QStringLiteral("shelfStays"), true); }
+    int nightTemperature() const { return qBound(1700, m_data.value(QStringLiteral("nightTemperature")).toInt(4000), 6500); }
+    QString wallpaperFit() const { return m_data.value(QStringLiteral("wallpaperFit")).toString(QStringLiteral("crop")); }
     bool islandStrip() const { return yes(QStringLiteral("islandStrip"), false); }
     bool clipboardHistory() const { return yes(QStringLiteral("clipboardHistory"), false); }
     bool doNotDisturb() const { return yes(QStringLiteral("doNotDisturb"), false); }
