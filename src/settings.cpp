@@ -48,6 +48,8 @@ static const QJsonObject &defaults()
         {u"wallpaperFit"_s, u"crop"_s},
         {u"islandStrip"_s, false},
         {u"nightMode"_s, false},
+        {u"driveAction"_s, u"ask"_s},
+        {u"notificationTimeout"_s, 6},
         {u"clipboardHistory"_s, false},
         {u"doNotDisturb"_s, false},
         {u"doNotDisturbScheduled"_s, false},

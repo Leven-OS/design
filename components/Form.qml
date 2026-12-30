@@ -45,7 +45,8 @@ FocusScope {
         closed()
     }
     function confirm() {
-        if (!canConfirm) return
+        // Enter in a field reaches both the field and the form, a closed form ignores the second
+        if (!canConfirm || !visible) return
         if (closeItself) closeUp()
         confirmed()
     }

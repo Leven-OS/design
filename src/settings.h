@@ -60,6 +60,8 @@ class Settings : public QObject
     Q_PROPERTY(int themeFrom READ themeFrom NOTIFY changed)
     Q_PROPERTY(int themeTo READ themeTo NOTIFY changed)
     Q_PROPERTY(bool nightMode READ nightMode NOTIFY changed)
+    Q_PROPERTY(QString driveAction READ driveAction NOTIFY changed)
+    Q_PROPERTY(int notificationTimeout READ notificationTimeout NOTIFY changed)
     Q_PROPERTY(bool defaultLook READ defaultLook NOTIFY changed)
 public:
     // readOnly: never writes to disk, for the decoration; the shell owns the file
@@ -112,6 +114,8 @@ public:
     QJsonValue value(const QString &key) const { return m_data.value(key); }
     bool nightMode() const { return yes(QStringLiteral("nightMode"), false); }
     bool introDone() const { return yes(QStringLiteral("introDone"), false); }
+    QString driveAction() const { return m_data.value(QStringLiteral("driveAction")).toString(QStringLiteral("ask")); }
+    int notificationTimeout() const { return qBound(3, m_data.value(QStringLiteral("notificationTimeout")).toInt(6), 30); }
     bool defaultLook() const;
 
     Q_INVOKABLE void apply(const QString &key, const QVariant &value);
