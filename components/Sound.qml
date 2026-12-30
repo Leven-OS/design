@@ -8,10 +8,12 @@ import org.kde.plasma.private.volume as Pulse
 Item {
     id: sound
     property bool input: false
+    property bool monitorActive: false
     readonly property var model: input ? sources : sinks
     property var output: null
     readonly property int loudness: output ? Math.min(100, Math.round(output.volume / Pulse.PulseAudio.NormalVolume * 100)) : 0
     readonly property bool isMuted: output === null || output.muted
+    readonly property real level: monitor.available && !isMuted ? Math.max(0, Math.min(1, monitor.volume)) : 0
     readonly property string character: isMuted || loudness === 0 ? "soundOff" : loudness < 50 ? "quieterSound" : "sound"
     // Dragging the slider unmutes
     function apply(percent) {
@@ -26,6 +28,7 @@ Item {
 
     Pulse.SinkModel { id: sinks }
     Pulse.SourceModel { id: sources }
+    Pulse.VolumeMonitor { id: monitor; target: sound.input && sound.monitorActive ? sound.output : null }
     Instantiator {
         model: sound.model
         delegate: QtObject {

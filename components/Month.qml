@@ -40,10 +40,11 @@ Item {
             id: grid
             x: Tokens.space2; columns: 7
             readonly property int breadth: Math.floor((cast.width - 2 * Tokens.space2) / 7)
-            readonly property date beginning: { const p = new Date(cast.year, cast.month, 1); return new Date(cast.year, cast.month, 1 - (p.getDay() - cast.localTime.firstDayOfWeek + 7) % 7) }
+            readonly property int weekStart: Settings.firstDayOfWeek > 0 ? Settings.firstDayOfWeek : cast.localTime.firstDayOfWeek
+            readonly property date beginning: { const p = new Date(cast.year, cast.month, 1); return new Date(cast.year, cast.month, 1 - (p.getDay() - weekStart + 7) % 7) }
             Repeater {
                 model: 7
-                TextLabel { required property int index; width: grid.breadth; height: 28; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; styleName: "male"; text: cast.localTime.standaloneDayName((cast.localTime.firstDayOfWeek + index) % 7, Locale.ShortFormat) }
+                TextLabel { required property int index; width: grid.breadth; height: 28; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter; styleName: "male"; text: cast.localTime.standaloneDayName((grid.weekStart + index) % 7, Locale.ShortFormat) }
             }
             Repeater {
                 model: 42
